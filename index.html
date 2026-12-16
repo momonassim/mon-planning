@@ -91,6 +91,7 @@ button:focus-visible{outline:2px solid var(--indigo);outline-offset:4px}
 .rondj span{color:var(--t)}
 .jc .lab{font-size:12px;font-weight:900;color:var(--t);opacity:.9;letter-spacing:.02em;line-height:1;min-height:12px}
 .jc .lab.hs{font-size:9.5px}
+.jours.grand .rondj{width:38px;height:38px;font-size:22px} .jours.grand .lab{font-size:14px;min-height:14px} .jours.grand .jc{padding:8px 0 10px}
 .jours.serre .rondj{width:24px;height:24px;font-size:16px} .jours.serre .lab{font-size:10.5px;min-height:10px} .jours.serre .jc{padding:2px 0 3px}
 .jc.auj .rondj{background:linear-gradient(135deg,var(--carteHaut),var(--carte));box-shadow:0 2px 0 var(--tranche),2px 3px 6px rgba(0,0,0,.3)}
 .jc.auj .rondj span{color:var(--indigo)}
@@ -103,6 +104,7 @@ button:focus-visible{outline:2px solid var(--indigo);outline-offset:4px}
 .jour.compact{padding:10px 14px;gap:8px} .jour.compact .jbas{display:none} .jour.compact .pthumb{width:42px;height:42px;border-radius:11px}
 .jour.mini{padding:10px 14px} .jour.mini .jbas,.jour.mini .jsous{display:none} .jour.mini .pthumb{width:40px;height:40px;border-radius:11px}
 .jmini{display:none;font-size:13px;font-weight:800;color:var(--muted);margin-top:3px} .jour.mini .jmini{display:block}
+.jour[hidden]{display:none!important}
 .jour{flex:1;min-height:0;margin-top:18px;border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .jhaut{display:flex;align-items:center;gap:12px}
 .pthumb{position:relative;width:56px;height:56px;flex:none;border-radius:14px;overflow:hidden}
@@ -391,7 +393,7 @@ button:focus-visible{outline:2px solid var(--indigo);outline-offset:4px}
     <div class="barre">
       <button class="lien" onclick="ouvreAnnee()"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><span id="annee"></span></button>
       <div class="pills">
-        <button class="pill plaque" id="eqLabel" onclick="va('prof')"></button>
+        <button class="pill plaque" id="eqLabel" onclick="va('prof')" style="display:none"></button>
         <button class="pill plaque ind" onclick="allerAuj()">Aujourd’hui</button>
       </div>
     </div>
@@ -405,7 +407,7 @@ button:focus-visible{outline:2px solid var(--indigo);outline-offset:4px}
         <span><i class="b-R"></i>Repos</span><span><i class="b-C"></i>Remonte</span><span><i class="b-J"></i>À fixer</span>
       </div>
     </div>
-    <div class="jour dalle">
+    <div class="jour dalle" hidden>
       <div class="jhaut">
         <div class="pthumb niche" id="pThumb" hidden></div>
         <div><div class="jtitre" id="jTitre"></div><div class="jsous" id="jSous"></div><div class="jmini" id="jMini"></div></div>
@@ -465,7 +467,7 @@ button:focus-visible{outline:2px solid var(--indigo);outline-offset:4px}
   </section>
 
   <section class="view" id="v-prof">
-    <h1 class="titre">Profil</h1>
+    <h1 class="titre">Réglages</h1>
     <div class="champ plaque"><div class="k">Ton équipe</div><div class="equipes" id="eqProf"></div></div>
     <div class="champ dalle"><div class="k">Couleurs du calendrier</div><div class="couls" id="couls"></div>
       <button class="pill plaque" style="margin-top:16px" onclick="resetCouleurs()">Couleurs d’origine</button></div>
@@ -507,7 +509,7 @@ button:focus-visible{outline:2px solid var(--indigo);outline-offset:4px}
 <nav class="onglets"><div class="onglets-in">
   <button class="onglet plaque sel" data-v="plan" onclick="va('plan')"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</button>
   <button class="onglet plaque" data-v="rap" onclick="va('rap')"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Rapport</button>
-  <button class="onglet plaque" data-v="prof" onclick="va('prof')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.8 4.2-5.5 7.5-5.5s6.2 1.7 7.5 5.5"/></svg>Profil</button>
+  <button class="onglet plaque" data-v="prof" onclick="va('prof')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.8 4.2-5.5 7.5-5.5s6.2 1.7 7.5 5.5"/></svg>Réglages</button>
 </div></nav>
 
 <div class="voile" id="voile" onclick="fermeFiche()"></div>
@@ -973,24 +975,24 @@ function ajuste(){
              + 18 + 5 + 18;
   // même taille de jour pour TOUS les mois : calculée une seule fois pour qu’un mois de 6 semaines tienne aussi
   // (plafonnée à la taille de février 2027) ; c’est seulement le détail du jour en bas qui grandit ou se resserre
-  const rh = Math.max(36, Math.min(64, (H - fixe - 112 - 6*5) / 6));   // place gardée en bas pour le jour + ses boutons rapides
+  const rh = Math.max(36, Math.min(92, (H - fixe - 6*5) / 6));   // le calendrier remplit tout l’écran, sans déborder
   const reste = H - fixe - nbLignes*rh - 6*(nbLignes-1);
   document.getElementById("jours").style.setProperty("--rh", rh.toFixed(1) + "px");
   document.getElementById("jours").classList.toggle("serre", rh < 50);
+  document.getElementById("jours").classList.toggle("grand", rh >= 72);
   const pan = document.querySelector(".jour");
   pan.classList.toggle("compact", reste < 150 && reste >= 106);
   pan.classList.toggle("mini", reste < 106);
 }
 window.addEventListener("resize", () => ajuste());
 
-/* 1re touche : le jour s’affiche dessous ; 2e touche (ou « Options ») : la fiche */
+/* un appui sur un jour ouvre directement sa fiche (comme Supershift) */
 function choisitJour(b, date, d){
-  if (+date === +choisi) { ouvreFiche(date, d); return; }
   choisi = date;
   document.querySelectorAll(".jc.sel").forEach(c => c.classList.remove("sel"));
   b.classList.add("sel");
   placeCurseur(b); vibre();
-  affichePanneau();
+  affichePanneau(); ouvreFiche(date, d);   // un appui sur un jour : sa fiche s’ouvre pour le modifier
 }
 function optionsJour(){ ouvreFiche(choisi, jour(choisi)); }
 function allerAuj(){
