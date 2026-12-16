@@ -87,29 +87,36 @@ button:focus-visible{outline:2px solid var(--indigo);outline-offset:4px}
 .t-M{--c:var(--c-M);--t:var(--t-M)} .t-A{--c:var(--c-A);--t:var(--t-A)} .t-N{--c:var(--c-N);--t:var(--t-N)}
 .t-R{--c:var(--c-R);--t:var(--t-R)} .t-C{--c:var(--c-C);--t:var(--t-C)} .t-J{--c:var(--c-J);--t:var(--t-J)} .t-S{--c:var(--c-S);--t:var(--t-S)}
 .t-CP{--c:var(--c-CP);--t:var(--t-CP)} .t-RC{--c:var(--c-RC);--t:var(--t-RC)} .t-MA{--c:var(--c-MA);--t:var(--t-MA)}
-.rondj{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:900}
+.rondj{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:900}
 .rondj span{color:var(--t)}
-.jc .lab{font-size:9.5px;font-weight:900;color:var(--t);opacity:.8;letter-spacing:.03em;line-height:1;min-height:10px}
+.jc .lab{font-size:12px;font-weight:900;color:var(--t);opacity:.9;letter-spacing:.02em;line-height:1;min-height:12px}
+.jc .lab.hs{font-size:9.5px}
+.jours.serre .rondj{width:24px;height:24px;font-size:16px} .jours.serre .lab{font-size:10.5px;min-height:10px} .jours.serre .jc{padding:2px 0 3px}
 .jc.auj .rondj{background:linear-gradient(135deg,var(--carteHaut),var(--carte));box-shadow:0 2px 0 var(--tranche),2px 3px 6px rgba(0,0,0,.3)}
 .jc.auj .rondj span{color:var(--indigo)}
 .jc.sel{translate:0 3px;box-shadow:inset 3px 4px 7px rgba(0,0,0,.38),inset -2px -2px 5px rgba(255,255,255,.35)}
-.legende{display:flex;justify-content:space-between;gap:6px;margin:8px 4px 2px;font-size:10.5px;font-weight:800;color:var(--muted)}
+.legende{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-around;gap:7px 10px;margin:12px 4px 4px;font-size:12.5px;font-weight:800;color:var(--ink);opacity:.75}
 .legende span{white-space:nowrap}
 .legende i{display:inline-block;width:11px;height:5px;border-radius:9px;vertical-align:2px;margin-right:4px;box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
 .legende .sq{height:7px;background:linear-gradient(180deg,var(--saugeHaut),var(--sauge));box-shadow:0 1.5px 0 var(--saugeTranche)}
 /* le jour choisi, comme la liste d'événements sous le mois */
 .jour.compact{padding:10px 14px;gap:8px} .jour.compact .jbas{display:none} .jour.compact .pthumb{width:42px;height:42px;border-radius:11px}
-.jour.mini{padding:10px 14px} .jour.mini .evts,.jour.mini .jbas,.jour.mini .jsous{display:none} .jour.mini .pthumb{width:40px;height:40px;border-radius:11px}
+.jour.mini{padding:10px 14px} .jour.mini .jbas,.jour.mini .jsous{display:none} .jour.mini .pthumb{width:40px;height:40px;border-radius:11px}
 .jmini{display:none;font-size:13px;font-weight:800;color:var(--muted);margin-top:3px} .jour.mini .jmini{display:block}
 .jour{flex:1;min-height:0;margin-top:18px;border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .jhaut{display:flex;align-items:center;gap:12px}
 .pthumb{position:relative;width:56px;height:56px;flex:none;border-radius:14px;overflow:hidden}
 .jtitre{font-size:19px;font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jhaut > div:nth-child(2){min-width:0}
-.jc.hors{opacity:.32;box-shadow:none}
+.jc.hors{opacity:.16;box-shadow:none}
+.jc.hors .rondj,.jc.hors .lab{visibility:hidden}   /* jours des autres mois : juste une ombre de couleur, sans texte */
 .jsous{font-size:13px;font-weight:800;color:var(--muted);margin-top:3px}
 .opt{margin-left:auto}
-.evts{display:flex;flex-direction:column;gap:8px;overflow:auto}
+.evts{display:flex;flex-direction:column;gap:8px;overflow:visible}
+/* actions rapides : modifier le jour en un seul appui, sans ouvrir la fiche */
+.rapides{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:2px 2px 6px}
+.rapides button{border-radius:12px;padding:9px 2px;font-size:13.5px;font-weight:900;color:var(--ink);white-space:nowrap}
+.rapides button.on{color:#fff;background:var(--indigo);box-shadow:inset 2px 3px 6px rgba(0,0,0,.35)}
 .evt{display:flex;align-items:center;gap:12px;border-radius:14px;padding:11px 12px}
 .evt i{flex:none;width:5px;height:22px;border-radius:9px;box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
 .evt b{font-size:15px;font-weight:900}
@@ -400,9 +407,8 @@ button:focus-visible{outline:2px solid var(--indigo);outline-offset:4px}
     </div>
     <div class="jour dalle">
       <div class="jhaut">
-        <div class="pthumb niche" id="pThumb"></div>
+        <div class="pthumb niche" id="pThumb" hidden></div>
         <div><div class="jtitre" id="jTitre"></div><div class="jsous" id="jSous"></div><div class="jmini" id="jMini"></div></div>
-        <button class="pill plaque opt" onclick="optionsJour()">Options</button>
       </div>
       <div class="evts" id="evts"></div>
       <div class="jbas" id="jBas"></div>
@@ -945,7 +951,7 @@ function afficheMois(sens){
     b.className = `jc t-${d.p}` + (hors?" hors":"") + (+date===+AUJ?" auj":"") + (!hors && +date===+choisi?" sel":"")
       + (sens ? (sens>0?" arr-g":" arr-d") : " arr");
     b.style.animationDelay = (sens ? ((sens>0?col:6-col)*26 + lig*12) : (lig*45 + col*16)) + "ms";
-    b.innerHTML = `<div class="rondj"><span class="grave">${j}</span></div><span class="lab">${d.p==="S" ? LAB[d.poste]+" · HS" : LAB[d.p]}</span>`;
+    b.innerHTML = `<div class="rondj"><span class="grave">${j}</span></div><span class="lab${d.p==="S" ? " hs" : ""}">${d.p==="S" ? LAB[d.poste]+" · HS" : LAB[d.p]}</span>`;
     b.setAttribute("aria-label", `${j} ${MOIS[date.getMonth()]}, ${NOM[d.p]}`);
     appui(b);
     b.onclick = hors
@@ -967,9 +973,10 @@ function ajuste(){
              + 18 + 5 + 18;
   // même taille de jour pour TOUS les mois : calculée une seule fois pour qu’un mois de 6 semaines tienne aussi
   // (plafonnée à la taille de février 2027) ; c’est seulement le détail du jour en bas qui grandit ou se resserre
-  const rh = Math.max(40, Math.min(64, (H - fixe - 66 - 6*5) / 6));
+  const rh = Math.max(36, Math.min(64, (H - fixe - 112 - 6*5) / 6));   // place gardée en bas pour le jour + ses boutons rapides
   const reste = H - fixe - nbLignes*rh - 6*(nbLignes-1);
   document.getElementById("jours").style.setProperty("--rh", rh.toFixed(1) + "px");
+  document.getElementById("jours").classList.toggle("serre", rh < 50);
   const pan = document.querySelector(".jour");
   pan.classList.toggle("compact", reste < 150 && reste >= 106);
   pan.classList.toggle("mini", reste < 106);
@@ -1002,14 +1009,19 @@ function affichePanneau(){
   const d = jour(choisi);
   const img = d.p==="S" ? d.poste : (["CP","RC","MA"].includes(d.p) ? "R" : d.p);
   document.getElementById("pThumb").innerHTML = image(img);
-  const t = `${JOURS[choisi.getDay()]} ${choisi.getDate()} ${MOIS[choisi.getMonth()]}`;
-  document.getElementById("jTitre").textContent = t.charAt(0).toUpperCase() + t.slice(1);
+  const t = `${JOURS[choisi.getDay()]} ${choisi.getDate()} ${MOIS[choisi.getMonth()]}`, tc = `${JOURS[choisi.getDay()].slice(0,3)}. ${choisi.getDate()} ${MOIS[choisi.getMonth()]}`;
+  const jt = document.getElementById("jTitre"); jt.textContent = t.charAt(0).toUpperCase() + t.slice(1);
+  if (jt.scrollWidth > jt.clientWidth) jt.textContent = tc.charAt(0).toUpperCase() + tc.slice(1);   // trop long : « Mer. 16 décembre » plutôt que des points
   const ecart = Math.round((choisi - AUJ)/864e5);
   document.getElementById("jSous").textContent = (ecart===0 ? "Aujourd’hui" : ecart===1 ? "Demain" : ecart===-1 ? "Hier"
     : ecart>0 ? `Dans ${ecart} jours` : `Il y a ${-ecart} jours`) + ((EV[cle(choisi)]||{}).src === "fiche" ? " · vu sur ta fiche" : "");
   const detail = d.p==="S" ? `${NOM[d.poste]} · ${HEURES[d.poste]}` : (HEURES[d.p] || (d.p==="C" ? "heures sup possibles" : d.p==="CP"||d.p==="RC"||d.p==="MA" ? `prévu : ${NOM[d.poste]}` : "toute la journée"));
   document.getElementById("jMini").textContent = NOM[d.p] + (HEURES[d.p] && d.p!=="J" ? " · " + HEURES[d.p] : "");
-  document.getElementById("evts").innerHTML = `<div class="evt creux"><i class="b-${d.p}"></i><b>${NOM[d.p]}</b><span>${detail}</span></div>`;
+  document.getElementById("jSous").textContent += " · " + (d.p==="S" ? "Jour sup " + NOM[d.poste].toLowerCase() : NOM[d.p]) + (detail && !/^prévu|toute|heures sup/.test(detail) ? " " + (d.p==="S" ? HEURES[d.poste] : detail) : "");
+  const e = EV[cle(choisi)] || {};
+  document.getElementById("evts").innerHTML = `<div class="rapides">${[["conge","Congé"],["maladie","Maladie"],["sup","Jour sup"],["plus","Plus…"]]
+    .map(([a,t]) => `<button class="plaque${e.g===a?" on":""}" onclick="rapide('${a}')">${t}</button>`).join("")}</div>`;
+  document.querySelectorAll(".rapides button").forEach(appui);
   const tr = travaille(d.p); let k = 1;
   while (k < 40 && travaille(jour(new Date(choisi.getTime()+k*864e5)).p) === tr) k++;
   const suite = jour(new Date(choisi.getTime()+k*864e5));
@@ -1047,11 +1059,21 @@ function ouvreFiche(date, d){
   rejoue(n);
 }
 /* boutons de la fiche : un appui choisit, un second appui sur le même enlève */
-function modifieJour(val){
+function modifieJour(val, sansFiche){
   const k = cle(ficheDate);
   if (val === null) delete EV[k]; else EV[k] = val;
   sauveEV(); vibre();
-  afficheMois(); affichePanneau(); ouvreFiche(ficheDate);
+  afficheMois(); affichePanneau();
+  if (!sansFiche) ouvreFiche(ficheDate);   // en rapide : le jour change de couleur et le bouton s’allume, ça suffit
+}
+/* actions rapides sous le jour : un appui pose, un second appui enlève ; Sup et Poste demandent le poste */
+function rapide(a){
+  if (a === "plus") return optionsJour();
+  ficheDate = choisi; const e = EV[cle(choisi)];
+  if (e && e.g === a) return modifieJour(null, true);
+  if (a === "sup" || a === "poste"){ ouvreFiche(choisi);
+    return a === "sup" ? choixPoste("Jour sup sur quel poste ?", "sup", ["M","A","N"]) : choixPoste("Quel poste ce jour-là ?", "poste", ["M","A","N","R"]); }
+  modifieJour({ g:a }, true);
 }
 function choixPoste(question, genre, postes){
   const c = document.getElementById("choix");
