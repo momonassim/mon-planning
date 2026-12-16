@@ -1,6 +1,6 @@
 /* Mon Planning — service worker : l'app marche sans réseau, et propose les mises à jour */
-const VERSION = "mp-2026-11-13-1";
-const FICHIERS = ["./", "./index.html", "./manifest.webmanifest", "./apple-touch-icon.png",
+const VERSION = "mp-2026-12-16-1";
+const FICHIERS = ["./", "./index.html", "./bulletin.js", "./manifest.webmanifest", "./apple-touch-icon.png",
   "./icon-512.png", "./favicon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FICHIERS))); });
 self.addEventListener("activate", e => {
